@@ -4,12 +4,12 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install
+RUN npm ci --omit=dev
 
 COPY . .
 
-ENV PORT=7860
+ENV NODE_ENV=production
 
-EXPOSE 7860
+EXPOSE 10000
 
 CMD ["node", "index.js"]

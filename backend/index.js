@@ -27,11 +27,6 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-// Connect DB
-mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/krishiai')
-  .then(() => console.log("Successfully connected to MongoDB"))
-  .catch(err => console.error(err));
-
 // -----------------------------------------
 // ROUTE ARRANGEMENT FOR DUAL FRONTENDS & SERVICES
 // -----------------------------------------
@@ -59,6 +54,31 @@ app.get('/', (req, res) => {
   res.send('Backend is running');
 });
 
-app.listen(PORT, () => {
-  console.log(`connected to ${PORT}`);
+app.get('/health', (req, res) => {
+  const databaseReady = mongoose.connection.readyState === 1;
+  res.status(databaseReady ? 200 : 503).json({
+    status: databaseReady ? 'ok' : 'unavailable',
+    database: databaseReady ? 'connected' : 'disconnected',
+  });
+});
+
+async function startServer() {
+  const mongoUri = process.env.MONGO_URI ||
+    (process.env.NODE_ENV === 'production' ? '' : 'mongodb://127.0.0.1:27017/krishiai');
+
+  if (!mongoUri) {
+    throw new Error('MONGO_URI must be set in production');
+  }
+
+  await mongoose.connect(mongoUri);
+  console.log('Successfully connected to MongoDB');
+
+  app.listen(PORT, () => {
+    console.log(`Backend listening on port ${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start backend:', err);
+  process.exit(1);
 });
