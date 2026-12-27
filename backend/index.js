@@ -27,9 +27,6 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-// -----------------------------------------
-// ROUTE ARRANGEMENT FOR DUAL FRONTENDS & SERVICES
-// -----------------------------------------
 // Farmer Auth & Profile
 app.use('/api/farmer', require('./routes/farmerAuthRoutes'));
 
