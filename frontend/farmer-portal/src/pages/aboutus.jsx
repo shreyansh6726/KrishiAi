@@ -17,7 +17,7 @@ const team = [
   {
     name: 'Ajeem',
     role: 'Frontend Developer',
-    image: '/Ajeem.jpg',
+    image: `${process.env.PUBLIC_URL}/Ajeem.jpg`,
     email: 'ajeemgujjar276@gmail.com',
     roll: '2301430120016',
     phone: '7505589800',
@@ -25,7 +25,7 @@ const team = [
   {
     name: 'Gyaan Prakash Pal',
     role: 'Backend Developer',
-    image: '/Gyaan Prakash Pal.jpeg',
+    image: `${process.env.PUBLIC_URL}/Gyaan Prakash Pal.jpeg`,
     email: 'gyanipal9519@gmail.com',
     roll: '2301430120063',
     phone: '9519614993',
@@ -33,7 +33,7 @@ const team = [
   {
     name: 'Harshita Shrivastava',
     role: 'DevOps',
-    image: '/Harshita Shrivastava.jpeg',
+    image: `${process.env.PUBLIC_URL}/Harshita Shrivastava.jpeg`,
     email: 'shrivastavaharshita88@gmail.com',
     roll: '2301430120069',
     phone: '9424072624',
@@ -41,7 +41,7 @@ const team = [
   {
     name: 'Harshita Gupta',
     role: 'Database Management',
-    image: '/Harshita Gupta.png',
+    image: `${process.env.PUBLIC_URL}/Harshita Gupta.png`,
     email: 'harshita9580gupta',
     roll: '2301430120068',
     phone: '9580216690',

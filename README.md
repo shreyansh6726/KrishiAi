@@ -48,19 +48,27 @@ npm start
 The backend listens on `http://localhost:5000` by default. Its health endpoint
 is `http://localhost:5000/health`.
 
-In separate terminals, install and start the frontends:
+Install the frontend dependencies once:
 
 ```sh
 cd frontend/farmer-portal
 npm ci
-npm start
 ```
 
 ```sh
 cd frontend/wholesaler-portal
 npm ci
-npm start
 ```
+
+Start both portals from the `frontend` directory:
+
+```sh
+cd frontend
+npm run dev
+```
+
+The farmer portal is available at `http://localhost:5173`, and the wholesaler
+portal is available at `http://localhost:5173/wholesaler-portal`.
 
 Both frontends read `REACT_APP_BACKEND_APP_URL`. The farmer portal also reads
 `REACT_APP_OPENROUTER_API`.
